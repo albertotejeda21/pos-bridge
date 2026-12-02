@@ -67,7 +67,36 @@ Reglas:
 
 ### 5.2 print
 
+Imprime un ticket con líneas ya formateadas. El puente no interpreta ventas.
 
+```json
+{ "id": "p1", "type": "print",
+  "payload": {
+    "lines": [
+      { "text": "MI TIENDA", "align": "center", "bold": true },
+      { "text": "Coca 600ml   2 x 18.00   36.00" }
+    ],
+    "cut": true
+  } }
+```
+
+| Campo            | Tipo     | Obligatorio | Descripción |
+|------------------|----------|-------------|-------------|
+| payload.lines    | arreglo  | sí          | 1 a 200 líneas |
+| lines[].text     | string   | sí          | Texto de la línea; puede ser "" (línea en blanco) |
+| lines[].align    | string   | no          | `left` (por defecto), `center`, `right` |
+| lines[].bold     | boolean  | no          | Por defecto `false` |
+| payload.cut      | boolean  | no          | Corta el papel al final. Por defecto `true` |
+
+Reglas:
+- `lines` ausente, vacío o con más de 200 elementos: `BAD_REQUEST`.
+- `align` con otro valor: `BAD_REQUEST`.
+- El texto se codifica en CP858; los caracteres sin equivalente se imprimen como `?`.
+- El ancho de la línea lo decide el front (la impresora no ajusta el texto).
+
+Respuesta de éxito: `{ "id": "p1", "type": "result", "ok": true, "error": null }`
+
+Errores: `BAD_REQUEST` (payload inválido), `PRINTER_ERROR` (fallo al escribir en la impresora o simulador).
 
 
 ### 5.3 openDrawer

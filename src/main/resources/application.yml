@@ -6,3 +6,9 @@ server:
 bridge:
   allowed-origin: http://localhost:5173
   token: ${BRIDGE_TOKEN:dev-token}
+
+  
+printer-output-dir: C:/pos-bridge-out
+
+
+

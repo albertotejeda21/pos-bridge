@@ -6,7 +6,9 @@ public enum ErrorCode {
     UNKNOWN_TYPE,
     UNAUTHORIZED,
     INTERNAL,
-    NOT_IMPLEMENTED
+    NOT_IMPLEMENTED,
+    PRINTER_ERROR,
+
 
 
 }
