@@ -5,3 +5,4 @@ public class PrinterException extends RuntimeException {
         super(message, cause);
     }
 }
+
